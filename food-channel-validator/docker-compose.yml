@@ -1,0 +1,15 @@
+version: "3.4"
+services:
+  app:
+    image: food-channel-validator:1.0.0
+    volumes:
+      - ./configs/logs:/app/configs/logs
+    ports:
+      - "2434:2434"
+      - "1434:1434"
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          cpus: "2"
+          memory: "2g"
